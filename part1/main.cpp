@@ -70,6 +70,8 @@ int runMain(char **argv)
     auto buildtree_end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double, std::milli> buildtree_duration = buildtree_end - buildtree_start;
 
+    checkTree(root, allPoints.size());
+
     // Perform K‐NN search and collect results
     auto query_start = std::chrono::high_resolution_clock::now();
     MaxHeap heap;
@@ -89,6 +91,7 @@ int runMain(char **argv)
     auto program_end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double, std::milli> program_duration = program_end - program_start;
 
+    knnCorrectnessCheck(allPoints, root, K, out);
 
     // Print query and its top‐K neighbors
     std::cout << "query:\n";
@@ -106,12 +109,6 @@ int runMain(char **argv)
                   << ", dist = " << dist << "\n";
         // std::cout << "  embedding: " << elem["embedding"] << "\n";
         std::cout << "  text:    " << elem["text"] << "\n\n";
-
-        nlohmann::json entry;
-        entry["id"]      = idx;
-        entry["dist"]    = dist;
-        entry["embedding"] = elem["embedding"];
-        entry["text"]    = elem["text"];
     }
 
     std::cout << "#### Performance Metrics ####\n";

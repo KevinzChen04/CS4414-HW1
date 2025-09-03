@@ -39,6 +39,8 @@ struct Node
  */
 Node *buildKD(std::vector<std::pair<Embedding_T, int>> &items, int depth = 0);
 
+void checkTree(Node* root, int size);
+
 /**
  * @brief Alias for a pair consisting of a float and an int.
  *
@@ -61,6 +63,9 @@ void freeTree(Node *node);
  */
 using MaxHeap = std::priority_queue<PQItem, std::vector<PQItem>, std::less<PQItem>>;
 
+// min-heap priority queue of PQItems elements
+using MinHeap = std::priority_queue<PQItem, std::vector<PQItem>, std::greater<PQItem>>;
+
 
 /**
  * @brief Performs a k-nearest neighbors (k-NN) search on a KD-tree.
@@ -80,3 +85,6 @@ using MaxHeap = std::priority_queue<PQItem, std::vector<PQItem>, std::less<PQIte
                int depth,
                int K,
                MaxHeap &heap);
+
+void knnCorrectnessCheck(std::vector<std::pair<Embedding_T, int>> allPoints, Node* root, int k, std::vector<PQItem> out);
+
